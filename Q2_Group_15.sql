@@ -52,7 +52,7 @@ CREATE TABLE load_movement(
     FOREIGN KEY(mmsi) REFERENCES ships(mmsi),  
     FOREIGN KEY (start_time) REFERENCES datetime(datetime),  
     FOREIGN KEY (end_time) REFERENCES datetime(datetime), 
-    FOREIGN KEY (ISO_id) REFERENCES containers(ISO_id), 
+    FOREIGN KEY (ISO_id) REFERENCES containers(ISOCode), 
     FOREIGN KEY (yard_bay, yard_row, yard_tier) REFERENCES yard_location(bay, row, tier)
 ); 
 
@@ -70,7 +70,7 @@ CREATE TABLE unload_movement(
     FOREIGN KEY(mmsi) REFERENCES ships(mmsi),  
     FOREIGN KEY (start_time) REFERENCES datetime(datetime),  
     FOREIGN KEY (end_time) REFERENCES datetime(datetime), 
-    FOREIGN KEY(ISO_id) REFERENCES containers(ISO_id), 
+    FOREIGN KEY(ISO_id) REFERENCES containers(ISOCode), 
     FOREIGN KEY (yard_bay, yard_row, yard_tier) REFERENCES yard_location(bay, row, tier) 
 ); 
 
@@ -84,6 +84,6 @@ CREATE TABLE transfer_movement(
     PRIMARY KEY (ISO_id, start_time, yard_bay, yard_row, yard_tier), 
     FOREIGN KEY (start_time) REFERENCES datetime(datetime),  
     FOREIGN KEY (end_time) REFERENCES datetime(datetime), 
-    FOREIGN KEY(ISO_id) REFERENCES containers(ISO_id), 
+    FOREIGN KEY(ISO_id) REFERENCES containers(ISOCode), 
     FOREIGN KEY (yard_bay, yard_row, yard_tier) REFERENCES yard_location(bay, row, tier) 
 ); 
