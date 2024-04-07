@@ -27,7 +27,8 @@ CREATE TABLE ship_schedule (
 ); 
 
 CREATE TABLE containers( 
-    ISO_id VARCHAR(255) PRIMARY KEY
+    ISOCode VARCHAR(255) PRIMARY KEY,
+    type VARCHAR(255) NOT NULL
 ); 
 
 CREATE TABLE yard_location( 
