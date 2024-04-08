@@ -19,6 +19,40 @@ VALUES
         '2024-04-22 18:00:00'
     );
 
+-- View for Location Availability
+CREATE VIEW LocationAvailability AS
+SELECT yl.bay, yl.row, yl.tier, 
+       CASE 
+         WHEN lm.ISO_id IS NULL THEN 'Available' 
+         ELSE 'Occupied' 
+       END as status
+FROM yard_location yl
+LEFT JOIN load_movement lm ON yl.bay = lm.yard_bay 
+                            AND yl.row = lm.yard_row 
+                            AND yl.tier = lm.yard_tier
+                            AND lm.end_time > CURRENT_TIMESTAMP;
+
+-- View for ContainerStatus
+CREATE VIEW ContainerStatus AS
+SELECT c.ISOCode, 
+       CASE 
+         WHEN lm.end_time > CURRENT_TIMESTAMP THEN 'In Terminal' 
+         ELSE 'Not in Terminal' 
+       END as status
+FROM containers c
+LEFT JOIN load_movement lm ON c.ISOCode = lm.ISO_id;
+
+-- Report of daily ship movements
+SELECT s.name, s.flag, ss.arrival, ss.departure
+FROM ships s
+JOIN ship_schedule ss ON s.mmsi = ss.mmsi
+WHERE DATE(ss.arrival) = '2024-04-10' OR DATE(ss.departure) = '2024-04-10';
+
+-- Report of daily container movements
+SELECT c.ISOCode, lm.start_time, lm.end_time
+FROM containers c
+JOIN load_movement lm ON c.ISOCode = lm.ISO_id
+WHERE DATE(lm.start_time) = '2024-04-10' OR DATE(lm.end_time) = '2024-04-10';
 
 --q5: overlapping time schedule
 SELECT 
@@ -34,7 +68,6 @@ JOIN
     ship_schedule ss2 ON ss1.mmsi <> ss2.mmsi
 WHERE 
     (ss1.arrival, ss1.departure) OVERLAPS (ss2.arrival, ss2.departure);
-
 
 --q5: vessel should be at berth when a container is loaded
 SELECT 
@@ -60,5 +93,3 @@ LEFT JOIN
     yard_location yl ON um.yard_bay = yl.bay AND um.yard_row = yl.row AND um.yard_tier = yl.tier
 WHERE 
     yl.bay IS NULL;
-
-
